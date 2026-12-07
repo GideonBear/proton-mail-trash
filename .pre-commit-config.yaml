@@ -120,8 +120,8 @@ repos:
         pass_filenames: false # Check all files to be thorough
         args: [.] # Removes default `--ignore-missing-imports`
         additional_dependencies:
-          - rich==15.0.0
           - more-itertools==11.2.1
+          - rich==15.0.0
 
   - repo: https://github.com/tox-dev/pyproject-fmt
     rev: v2.31.4
