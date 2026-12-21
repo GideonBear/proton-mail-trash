@@ -62,7 +62,7 @@ def delete(box: IMAP4, to_delete: list[str]) -> None:
         t2 = progress.add_task("Marking...", total=200)
 
         for chunk in chunks:
-            chunk = list(chunk)  # ruff:ignore[redefined-loop-name]
+            chunk = list(chunk)  # ruff:ignore[redefined-for-or-with-target]
             progress.update(t2, total=len(chunk))
             for j, uid in enumerate(chunk):
                 box.store(uid, "+FLAGS", "\\Deleted")
