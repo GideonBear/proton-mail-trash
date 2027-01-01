@@ -28,7 +28,7 @@ def get_criteria() -> str:
 
 def get_to_delete(box: IMAP4) -> list[str]:
     box.select("Trash")
-    _typ, data = box.search(None, get_criteria())
+    _typ, data = box.uid("search", get_criteria())
     uids = data[0].split()
 
     mailparser = HeaderParser()
@@ -65,7 +65,7 @@ def delete(box: IMAP4, to_delete: list[str]) -> None:
             chunk = list(chunk)  # ruff:ignore[redefined-for-or-with-target]
             progress.update(t2, total=len(chunk))
             for j, uid in enumerate(chunk):
-                box.store(uid, "+FLAGS", "\\Deleted")
+                box.uid("store", uid, "+FLAGS", "\\Deleted")
                 progress.update(t2, completed=j + 1)
 
             box.expunge()
